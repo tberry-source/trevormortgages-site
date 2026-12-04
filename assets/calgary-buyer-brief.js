@@ -27,7 +27,7 @@ form.addEventListener('submit', async (event) => {
 });
 async function displayRate() {
   try {
-    const response = await fetch('https://trevor-mortgages-preview-20260720.trevorberry4.chatgpt.site/api/calgary-buyer-brief/rate', {signal: AbortSignal.timeout(6500)});
+    const response = await fetch('https://trevor-mortgages-preview-20260720.trevorberry4.chatgpt.site/api/calgary-buyer-brief/rate?series=V80691335', {signal: AbortSignal.timeout(12000)});
     if (!response.ok) return;
     const {rate, date} = await response.json();
     const label = new Intl.DateTimeFormat('en-CA', {month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
