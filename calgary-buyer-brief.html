@@ -12,6 +12,7 @@
 .buyer-video{min-width:0}.buyer-preview{display:grid;grid-template-columns:minmax(0,1fr) 31%;min-height:11.5rem;border-radius:.75rem;overflow:hidden;text-decoration:none!important;background:#123f35;color:white!important}.buyer-preview-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1rem}.buyer-preview small{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#cde3d7}.buyer-preview strong{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.25;letter-spacing:-.025em}.buyer-play{margin-top:auto;padding-top:.75rem;font-size:.8rem;font-weight:700}.buyer-play span{margin-right:.3rem}.buyer-still{position:relative;overflow:hidden;background:#e5eee8}.buyer-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.buyer-preview:hover,.buyer-preview:focus-visible{outline:3px solid #79a58b;outline-offset:2px}.buyer-video .question summary{font-size:.88rem}.buyer-video .answer{overflow-wrap:anywhere}
 #buyer-player{box-sizing:border-box;width:min(92vw,27rem);max-height:95dvh;padding:.85rem;border:0;border-radius:1rem;color:#123f35;background:white;overflow:auto}#buyer-player::backdrop{background:rgba(7,24,20,.82)}.player-head{display:flex;align-items:center;gap:.8rem;justify-content:space-between;margin:0 0 .65rem}.player-head h2{font:inherit;font-weight:700;font-size:1.05rem;margin:0}.player-head button{font:inherit;font-weight:600;cursor:pointer;padding:.5rem;border:1px solid #b9cfc4;border-radius:.4rem;background:white;color:#123f35}#buyer-player iframe{display:block;width:100%;height:min(68dvh,42rem);border:0;background:#101613;border-radius:.45rem}#buyer-player a{display:inline-block;margin-top:.6rem;font-size:.8rem;color:#174c3b}
 @media(max-width:850px){.track-group .questions{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.track-group .questions{grid-template-columns:1fr}.buyer-preview{min-height:8.5rem;grid-template-columns:minmax(0,1fr) 34%}}
+[hidden]{display:none!important}.buyer-choice{background:#103e34;color:white;padding:clamp(1.6rem,5vw,4.5rem) max(5vw,1rem)}.choice-inner{max-width:64rem;margin:auto}.buyer-choice .eyebrow{color:#d7e6dd}.buyer-choice h1{color:white;font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.5rem 0 1.4rem}.buyer-choice nav{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.buyer-choice nav a{display:grid;align-content:center;position:relative;gap:.25rem;padding:1rem 2.1rem 1rem 1.15rem;background:#f7faf7;color:#123e32;border-radius:.55rem;text-decoration:none}.buyer-choice nav a:after{content:'›';position:absolute;right:.85rem;top:50%;transform:translateY(-50%);font-size:1.45rem}.buyer-choice nav strong{font-size:1.1rem}.buyer-choice nav span{font-size:.88rem;color:#405c51}.buyer-choice a:focus-visible,.buyer-choice a:hover{outline:3px solid #99c9ad;outline-offset:2px}.resource-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.25rem auto;max-width:64rem;padding:0 1rem}.resource-links a{color:#16483a}#buyer-resources,.track-group,.buyer-choice{scroll-margin-top:6rem}@media(max-width:640px){.buyer-choice nav{grid-template-columns:1fr}.buyer-choice nav a{padding-block:.75rem}}
 </style></head>
 <body>
 <header>
@@ -37,30 +38,16 @@
     </div>
   </header>
 <main>
-<section class="cover" aria-labelledby="brief-title">
-  <div class="covertext">
-    <div class="eyebrow">The Calgary Buyer Brief</div>
-    <h1 id="brief-title">Can I afford this home<span>?</span></h1>
-    <p>Found a listing you like? Work out what you’d pay each month, what cash you’d need to get the keys, and which questions to ask before you make an offer.</p>
-    <a class="button light" href="#lessons">Explore the buyer guide</a>
-    <a class="read" href="#consultation">Talk through a listing with Trevor</a>
-  </div>
-  <img src="/assets/calgary-buyer-brief-home.webp" alt="Front porch and landscaped entry of a Calgary-style home" fetchpriority="high">
-</section>
-<div class="quicklinks" aria-label="Jump to a resource">
-  <a href="#first-home-cash">First-home closing costs</a>
-  <a href="#new-build-gst">New-build GST rebate</a>
-  <a href="#rates">Current Calgary rates</a>
-  <a href="#issue">December market update</a>
-  <a href="#subscribe">Get the monthly brief</a>
-</div>
-<section id="lessons" class="course" aria-labelledby="guide-heading">
-  <div class="course-intro"><div><div class="tag">Homebuyer short course</div>
-    <h2 id="guide-heading">Your buyer guide.</h2>
-    <p>Choose a section to see all six videos. Tap any preview to watch. Use the fillable worksheet to keep your numbers and the questions you want to ask your Realtor, lawyer or mortgage associate.</p>
-  </div><a class="button green" href="/resources/calgary-homebuyer-course-guide.pdf" download>Download the guide (PDF)</a></div>
-
-  <div class="tracks">
+<section id="lessons" class="buyer-choice" aria-labelledby="brief-title">
+  <div class="choice-inner"><p class="eyebrow">The Calgary Buyer Brief</p>
+    <h1 id="brief-title">What brings you here?</h1>
+    <nav aria-label="Choose your buyer guide">
+      <a href="#first-home"><strong>Buying my first home</strong><span>Budget, down payment and closing costs</span></a>
+      <a href="#selling-and-buying"><strong>Buying my next home</strong><span>Selling, deposits and lining up closing dates</span></a>
+      <a href="#income-and-credit"><strong>Buying with complex income or credit</strong><span>Self-employment, credit history and qualifying</span></a>
+      <a href="#buyer-resources"><strong>Rates, resources and ways to save</strong><span>Calgary market updates, mortgage rates and GST rebates</span></a>
+    </nav></div></section>
+<section class="course" aria-label="Buyer lessons"><div class="tracks">
     <details class="track-group" id="first-home">
       <summary><span><strong>Buying my first home</strong><small>Down payment, income, closing costs and first-time buyer programs.</small></span></summary>
       <div class="questions"><p class="chapter-link"><a href="/resources/first-home-showing-worksheet.pdf"><strong>Can I afford this place? · Showing worksheet (PDF)</strong></a><br><a href="/resources/calgary-homebuyer-course-guide.pdf#page=1">Companion notes for all six videos</a> · <a href="https://www.youtube.com/playlist?list=PLNvH7C8DkJT0">Watch the playlist</a></p>
@@ -134,7 +121,7 @@
     </details>
   </div>
 </section>
-<section id="consultation" class="consult" aria-labelledby="consult-heading">
+<div id="buyer-resources" aria-label="Rates, resources and ways to save"><nav class="resource-links" aria-label="Buyer resources"><a href="#rates">Mortgage rates</a><a href="#issue">Market update</a><a href="#new-build-gst">GST rebate</a><a href="#subscribe">Monthly brief</a><a href="#consultation">Ask Trevor</a><a href="/resources/calgary-homebuyer-course-guide.pdf" download>Download the course guide</a></nav><section id="consultation" class="consult" aria-labelledby="consult-heading">
   <div><div class="tag">No-obligation mortgage consultation</div><h2 id="consult-heading">Run the numbers on your listing.</h2>
   <p>Send me the listing and the down payment you have in mind. We can walk through the estimated payment, the cash due at closing and what would fit your monthly budget.</p></div>
   <div class="contact-actions"><a class="button green" href="mailto:tberry@myperch.io?subject=Could%20we%20run%20the%20numbers%20on%20a%20Calgary%20home%3F&amp;body=Hi%20Trevor%2C%0A%0AHere%20is%20the%20listing%20or%20price%20range%20I%27m%20considering%3A%20%0AMy%20approximate%20down%20payment%3A%20%0AMy%20question%3A%20">Send Trevor a listing</a>
@@ -150,7 +137,7 @@
 <div class="payments"><div><span>At 4.00%</span><strong>$2,104<span>/mo</span></strong></div><div><span>At 4.25%</span><strong>$2,159<span>/mo</span></strong></div></div><p>That’s about <b>$55 a month</b>. Run the same comparison for a listing you like, then add property taxes, heating and any condo fees to see what fits your budget.</p><p class="note">Principal and interest only, rounded to the nearest dollar. Assumes monthly payments and Canadian semi-annual compounding. Both rates are examples.</p><a class="source" href="https://myperch.io/tools/mortgage-payment-calculator/">Try your own numbers in Perch’s payment calculator</a></section><section class="section tools" id="new-build-gst"><div class="tag">Buying a new build</div><h2>Will the GST rebate help on closing day?</h2><p>On an eligible $550,000 Alberta new build priced before GST, the 5% tax is $27,500. A qualifying first-time buyer could recover that amount. Ask your builder for three figures in writing: the price before GST, the rebate already credited in the contract, and what you must pay at closing.</p><p>If you expect to claim the rebate after closing, ask me to check whether a GST rebate advance is available for your purchase. I’ll review the contract, your timing and the lender’s terms with you before you count it toward the cash you need.</p><a class="source" href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/who-can-apply.html">Check the CRA’s first-time buyer eligibility rules</a><br><a class="source" href="mailto:tberry@myperch.io?subject=GST%20rebate%20advance%20on%20an%20Alberta%20new%20build">Ask Trevor about a rebate advance</a></section></article>
 <section id="subscribe" class="subscribe"><div><div class="eyebrow">Once a month</div><h2>Get the next<br>Calgary Buyer Brief.</h2><p>Each month I’ll send a Calgary market change, a link to current mortgage rates and one worked example you can use at your next showing. Realtors are welcome to subscribe and forward each issue to their buyers.</p><div class="byline">Trevor Berry<span>Mortgage Associate · Perch Mortgage Brokerage</span></div></div>
 <form id="signup"><label for="email">Email address</label><input required type="email" name="email" id="email" maxlength="254" autocomplete="email" placeholder="you@example.ca"><div hidden><label for="website">Leave empty</label><input name="website" id="website" tabindex="-1" autocomplete="off"></div><label class="consent"><input required type="checkbox" id="consent"><span id="terms">Email me the monthly Calgary Buyer Brief from Trevor Berry at Perch Mortgage Brokerage. I can unsubscribe by replying to any issue.</span></label><button class="button light" type="submit">Subscribe to the brief</button><p class="status" id="status" role="status" aria-live="polite"></p><a class="alternative" href="mailto:tberry@myperch.io?subject=Subscribe%20to%20the%20Calgary%20Buyer%20Brief&amp;body=Please%20subscribe%20me%20to%20the%20monthly%20Calgary%20Buyer%20Brief%20from%20Trevor%20Berry%20at%20Perch%20Mortgage%20Brokerage.">Subscribe by email instead</a><noscript><p>Use the email link to send Trevor your subscription request.</p></noscript></form></section>
-</main><footer><div>Trevor Berry · Mortgage Associate<br>Perch Mortgage Brokerage · Suite 1200, 200 Bay St., North Tower, Toronto, ON M5J 2J2</div><div><a href="mailto:tberry@myperch.io">tberry@myperch.io</a> · <a href="https://trevormortgages.ca/privacy">Privacy</a><br><a href="mailto:tberry@myperch.io?subject=Unsubscribe%20from%20the%20Calgary%20Buyer%20Brief">Unsubscribe by email</a></div></footer><dialog id="buyer-player" aria-labelledby="buyer-player-title"><div class="player-head"><h2 id="buyer-player-title"></h2><button type="button" autofocus>Close</button></div><div class="player-slot"></div><a class="player-fallback">Open on YouTube</a></dialog>
+</div></main><footer><div>Trevor Berry · Mortgage Associate<br>Perch Mortgage Brokerage · Suite 1200, 200 Bay St., North Tower, Toronto, ON M5J 2J2</div><div><a href="mailto:tberry@myperch.io">tberry@myperch.io</a> · <a href="https://trevormortgages.ca/privacy">Privacy</a><br><a href="mailto:tberry@myperch.io?subject=Unsubscribe%20from%20the%20Calgary%20Buyer%20Brief">Unsubscribe by email</a></div></footer><dialog id="buyer-player" aria-labelledby="buyer-player-title"><div class="player-head"><h2 id="buyer-player-title"></h2><button type="button" autofocus>Close</button></div><div class="player-slot"></div><a class="player-fallback">Open on YouTube</a></dialog>
 <script>
 (() => {
   const dialog = document.getElementById('buyer-player');
@@ -175,5 +162,28 @@
   });
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => slot.replaceChildren());
+})();
+</script><script>
+(() => {
+  const course = document.querySelector('.course');
+  const tracks = [...course.querySelectorAll('.track-group')];
+  const resources = document.getElementById('buyer-resources');
+  function showChoice() {
+    const target = document.getElementById(location.hash.slice(1));
+    const track = target?.closest('.track-group');
+    course.hidden = !track;
+    resources.hidden = !target || !resources.contains(target);
+    for (const item of tracks) {
+      item.hidden = item !== track;
+      item.open = item === track;
+    }
+    if (target?.matches('.question')) target.open = true;
+    if (target && (track || resources.contains(target))) target.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', showChoice);
+  document.querySelector('.buyer-choice nav').addEventListener('click', event => {
+    if (event.target.closest('a')?.hash === location.hash) showChoice();
+  });
+  showChoice();
 })();
 </script></body></html>
