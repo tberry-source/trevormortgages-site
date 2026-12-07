@@ -12,7 +12,7 @@
 .buyer-video{min-width:0}.buyer-preview{display:grid;grid-template-columns:minmax(0,1fr) 31%;min-height:11.5rem;border-radius:.75rem;overflow:hidden;text-decoration:none!important;background:#123f35;color:white!important}.buyer-preview-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1rem}.buyer-preview small{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#cde3d7}.buyer-preview strong{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.25;letter-spacing:-.025em}.buyer-play{margin-top:auto;padding-top:.75rem;font-size:.8rem;font-weight:700}.buyer-play span{margin-right:.3rem}.buyer-still{position:relative;overflow:hidden;background:#e5eee8}.buyer-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.buyer-preview:hover,.buyer-preview:focus-visible{outline:3px solid #79a58b;outline-offset:2px}.buyer-video .question summary{font-size:.88rem}.buyer-video .answer{overflow-wrap:anywhere}
 #buyer-player{box-sizing:border-box;width:min(92vw,27rem);max-height:95dvh;padding:.85rem;border:0;border-radius:1rem;color:#123f35;background:white;overflow:auto}#buyer-player::backdrop{background:rgba(7,24,20,.82)}.player-head{display:flex;align-items:center;gap:.8rem;justify-content:space-between;margin:0 0 .65rem}.player-head h2{font:inherit;font-weight:700;font-size:1.05rem;margin:0}.player-head button{font:inherit;font-weight:600;cursor:pointer;padding:.5rem;border:1px solid #b9cfc4;border-radius:.4rem;background:white;color:#123f35}#buyer-player iframe{display:block;width:100%;height:min(68dvh,42rem);border:0;background:#101613;border-radius:.45rem}#buyer-player a{display:inline-block;margin-top:.6rem;font-size:.8rem;color:#174c3b}
 @media(max-width:850px){.track-group .questions{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.track-group .questions{grid-template-columns:1fr}.buyer-preview{min-height:8.5rem;grid-template-columns:minmax(0,1fr) 34%}}
-[hidden]{display:none!important}.buyer-choice{background:#103e34;color:white;padding:clamp(1.6rem,5vw,4.5rem) max(5vw,1rem)}.choice-inner{max-width:64rem;margin:auto}.buyer-choice .eyebrow{color:#d7e6dd}.buyer-choice h1{color:white;font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.5rem 0 1.4rem}.buyer-choice nav{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.buyer-choice nav a{display:grid;align-content:center;position:relative;gap:.25rem;padding:1rem 2.1rem 1rem 1.15rem;background:#f7faf7;color:#123e32;border-radius:.55rem;text-decoration:none}.buyer-choice nav a:after{content:'›';position:absolute;right:.85rem;top:50%;transform:translateY(-50%);font-size:1.45rem}.buyer-choice nav strong{font-size:1.1rem}.buyer-choice nav span{font-size:.88rem;color:#405c51}.buyer-choice a:focus-visible,.buyer-choice a:hover{outline:3px solid #99c9ad;outline-offset:2px}.resource-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.25rem auto;max-width:64rem;padding:0 1rem}.resource-links a{color:#16483a}#buyer-resources,.track-group,.buyer-choice{scroll-margin-top:6rem}@media(max-width:640px){.buyer-choice nav{grid-template-columns:1fr}.buyer-choice nav a{padding-block:.75rem}}
+[hidden]{display:none!important}.buyer-choice{background:#103e34;color:white;padding:clamp(1.6rem,5vw,4.5rem) max(5vw,1rem)}.choice-inner{max-width:64rem;margin:auto}.buyer-choice .eyebrow{color:#d7e6dd}.buyer-choice h2{color:white;font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.5rem 0 1.4rem}.buyer-choice nav{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.buyer-choice nav a{display:grid;align-content:center;position:relative;gap:.25rem;padding:1rem 2.1rem 1rem 1.15rem;background:#f7faf7;color:#123e32;border-radius:.55rem;text-decoration:none}.buyer-choice nav a:after{content:'›';position:absolute;right:.85rem;top:50%;transform:translateY(-50%);font-size:1.45rem}.buyer-choice nav strong{font-size:1.1rem}.buyer-choice nav span{font-size:.88rem;color:#405c51}.buyer-choice a:focus-visible,.buyer-choice a:hover{outline:3px solid #99c9ad;outline-offset:2px}.resource-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.25rem auto;max-width:64rem;padding:0 1rem}.resource-links a{color:#16483a}#buyer-resources,.track-group,.buyer-choice{scroll-margin-top:6rem}@media(max-width:640px){.buyer-choice nav{grid-template-columns:1fr}.buyer-choice nav a{padding-block:.75rem}}
 </style></head>
 <body>
 <header>
@@ -38,9 +38,17 @@
     </div>
   </header>
 <main>
-<section id="lessons" class="buyer-choice" aria-labelledby="brief-title">
-  <div class="choice-inner"><p class="eyebrow">The Calgary Buyer Brief</p>
-    <h1 id="brief-title">What brings you here?</h1>
+<section class="cover" aria-labelledby="brief-title">
+  <div class="covertext">
+    <div class="eyebrow">The Calgary Buyer Brief</div>
+    <h1 id="brief-title">Can I afford this home<span>?</span></h1>
+    <p>Found a listing you like? Work out what you’d pay each month, what cash you’d need to get the keys, and which questions to ask before you make an offer.</p>
+    <a class="button light" href="#lessons">Find your resource</a>
+  </div>
+  <img src="/assets/calgary-buyer-brief-home.webp" alt="Front porch and landscaped entry of a Calgary-style home" fetchpriority="high">
+</section>
+<section id="lessons" class="buyer-choice" aria-labelledby="choice-title">
+  <div class="choice-inner"><h2 id="choice-title">What brings you here?</h2>
     <nav aria-label="Choose your buyer guide">
       <a href="#first-home"><strong>Buying my first home</strong><span>Budget, down payment and closing costs</span></a>
       <a href="#selling-and-buying"><strong>Buying my next home</strong><span>Selling, deposits and lining up closing dates</span></a>
