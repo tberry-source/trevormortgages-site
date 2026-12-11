@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample Calgary listing · Open-house payment calculator | Trevor Berry</title>
 <meta name="description" content="Preview a co-branded open-house page featuring a real Calgary property, a mortgage calculator and space for your realtor profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 :root{--ink:#163e35;--muted:#50675c;--line:#cbd5cd;--paper:#faf9f5;--wash:#e8efe7;--accent:#a94228}
-*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}:focus-visible{outline:3px solid #b95631;outline-offset:4px}.wrap{max-width:970px;width:calc(100% - 2.5rem);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.5rem;padding-block:1rem}header span{font-size:.9rem;color:var(--muted)}.hero{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:2rem;margin-block:2.5rem}.hero img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:9px}.label{font-size:.75rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}h1,h2{font-family:Georgia,serif;line-height:1.09;letter-spacing:-.035em;font-weight:400;margin:0}h1{font-size:clamp(2.45rem,5vw,4rem)}h2{font-size:clamp(1.6rem,3vw,2rem)}p{margin:.65rem 0}.price{font-size:1.22rem;font-weight:650}.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}.controls,.estimate{padding:clamp(1.2rem,3vw,2rem)}.estimate{background:var(--wash)}fieldset{border:none;padding:0;margin:1.1rem 0}legend,label{font-weight:650}.choices{display:flex;gap:.5rem;margin:.45rem 0}.choices label{border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;cursor:pointer}.choices label:has(:checked){background:var(--ink);color:white}.choices input{accent-color:var(--ink)}input[type=number]{display:block;margin-top:.35rem;width:9rem;padding:.5rem;border:1px solid #84968c;border-radius:4px;font:inherit}.small{color:var(--muted);font-size:.88rem}.total{margin:.2rem 0;font-size:2.7rem;font-weight:650;line-height:1.2}dl{margin:.8rem 0 0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.42rem 0}dd{margin:0;font-weight:650}.next{margin-block:1.8rem 2.4rem}.next p{max-width:66ch}.button{display:inline-block;padding:.7rem 1rem;background:var(--ink);color:#fff;border-radius:5px;text-decoration:none;font-weight:650;margin:.45rem 0}.button:hover{color:white;background:#28594a}footer{border-top:1px solid var(--line);font-size:.88rem}noscript{display:block;color:var(--accent)}
+*{box-sizing:border-box}body{margin:0;font:1rem/1.55 "Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}:focus-visible{outline:3px solid #b95631;outline-offset:4px}.wrap{max-width:970px;width:calc(100% - 2.5rem);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.5rem;padding-block:1rem}header span{font-size:.9rem;color:var(--muted)}.hero{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:2rem;margin-block:2.5rem}.hero img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:9px}.label{font-size:.88rem;font-weight:600;letter-spacing:normal;color:var(--accent);margin:0 0 .5rem}h1,h2{font-family:inherit;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,3.5vw,3rem);font-weight:700;line-height:1.13;letter-spacing:-.035em}
+h2{font-size:clamp(1.32rem,2.3vw,1.65rem);font-weight:600;line-height:1.25;letter-spacing:-.025em}p{margin:.65rem 0}.price{font-size:1.22rem;font-weight:600}.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}.controls,.estimate{padding:clamp(1.2rem,3vw,2rem)}.estimate{background:var(--wash)}fieldset{border:none;padding:0;margin:1.1rem 0}legend,label{font-weight:600}.choices{display:flex;gap:.5rem;margin:.45rem 0}.choices label{border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;cursor:pointer}.choices label:has(:checked){background:var(--ink);color:white}.choices input{accent-color:var(--ink)}input[type=number]{display:block;margin-top:.35rem;width:9rem;padding:.5rem;border:1px solid #84968c;border-radius:4px;font:inherit}.small{color:var(--muted);font-size:.88rem}.total{margin:.2rem 0;font-size:2.45rem;font-weight:700;line-height:1.2;letter-spacing:-.025em}dl{margin:.8rem 0 0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.42rem 0}dd{margin:0;font-weight:600}.next{margin-block:1.8rem 2.4rem}.next p{max-width:66ch}.button{display:inline-block;padding:.7rem 1rem;background:var(--ink);color:#fff;border-radius:5px;text-decoration:none;font-weight:600;margin:.45rem 0}.button:hover{color:white;background:#28594a}footer{border-top:1px solid var(--line);font-size:.88rem}noscript{display:block;color:var(--accent)}
 @media(max-width:640px){.hero,.calc{grid-template-columns:1fr}.hero{gap:.85rem;margin-block:1.4rem}.hero img{max-height:150px}.choices{flex-wrap:wrap}.choices label{padding:.45rem}.controls,.estimate{padding:1.1rem}}
 
 .wrap {max-width:1080px}
@@ -19,34 +24,35 @@ header .wrap {padding-block:.9rem}
 [hidden] {display:none!important}
 .topbrand strong,.cardhead strong {display:block;overflow-wrap:anywhere}
 .lockup {border-left:1px solid var(--line);padding-left:1rem;color:var(--ink)}
-header .edit-link {color:var(--ink);font-weight:650;font-size:.87rem}
+header .edit-link {color:var(--ink);font-weight:600;font-size:.87rem}
 .hero {grid-template-columns:1.05fr 1fr;gap:clamp(1.25rem,3vw,3rem);margin-block:2.3rem}
 .hero figure {margin:0;position:relative;overflow:hidden;border-radius:10px;background:var(--wash)}
 .hero figure img {height:auto;aspect-ratio:1.54;max-height:none;border-radius:0}
 .hero figcaption {background:#173a32;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.5rem .85rem;font-size:.77rem}
 .hero figcaption a:hover {color:#f1c39f}
-.hero .price {font-size:1.7rem;margin:.45rem 0}.price small {font-size:.83rem;font-weight:450;color:var(--muted)}
+.hero .price {font-size:1.55rem;margin:.7rem 0}.price small {font-size:.83rem;font-weight:400;color:var(--muted)}
 .facts {display:flex;gap:.4rem 1.3rem;flex-wrap:wrap;margin:1rem 0;padding:.6rem 0;border-block:1px solid var(--line)}
-.facts div {display:grid;border:none;padding:0}.facts dt {font-size:.78rem;color:var(--muted)}.facts dd {font-weight:650;font-size:1.03rem}
+.facts div {display:grid;border:none;padding:0}.facts dt {font-size:.78rem;color:var(--muted)}.facts dd {font-weight:600;font-size:1.03rem}
 .team {margin:1.7rem auto 2.4rem}.team-grid {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
 .person {min-width:0;background:white;border:1px solid var(--line);border-radius:8px;padding:1.15rem}
 .person p {margin:.5rem 0 0}.person a {overflow-wrap:anywhere}.person .label {margin:0 0 .45rem}
 .headshot {width:52px;height:52px;display:grid;place-items:center;border:1px dashed #8b9c90;border-radius:50%;font-size:.67rem;text-align:center;flex:none;background:var(--wash)}
 .headshot img {object-fit:cover}.headshot.actual {border:0}
 details.branding {border:1px solid var(--line);background:white;border-radius:8px;margin:1rem 0;padding:.85rem 1.1rem}
-summary {font-weight:650;cursor:pointer}
+summary {font-weight:600;cursor:pointer}
 .brand-fields {display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem;margin:.8rem 0}
 .brand-fields label {font-size:.84rem;min-width:0}
 .brand-fields input {display:block;max-width:100%;width:100%;font:inherit;padding:.55rem;border:1px solid #98aa9d;border-radius:4px;margin-top:.2rem}
 .branding button {font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:4px;cursor:pointer;padding:.35rem .7rem}
-@media(max-width:700px){.hero,.team-grid,.brand-fields{grid-template-columns:1fr}.hero{margin-block:1.25rem}.hero figure{order:0}.hero figure img{max-height:205px}.lockup{padding-left:.6rem;font-size:.8rem}.topbrand{flex-wrap:wrap;gap:.55rem}.logomark{width:48px;height:36px}header .wrap{gap:.35rem}.hero h1{font-size:2.6rem}}
+@media(max-width:700px){.hero,.team-grid,.brand-fields{grid-template-columns:1fr}.hero{margin-block:1.25rem}.hero figure{order:0}.hero figure img{max-height:205px}.lockup{padding-left:.6rem;font-size:.8rem}.topbrand{flex-wrap:wrap;gap:.55rem}.logomark{width:48px;height:36px}header .wrap{gap:.35rem}.hero h1{font-size:clamp(2rem,7.8vw,2.5rem)}}
 .controls select {display:block;width:100%;max-width:28rem;min-height:44px;margin:.35rem 0;padding:.6rem .7rem;border:1px solid #84968c;border-radius:5px;background:white;color:var(--ink);font:inherit}
 .controls .choices {flex-wrap:wrap}
 .choices label:has(input:disabled) {color:var(--muted);background:#eee;cursor:default}
 #proceeds-wrap,#first-eligible-wrap {margin-top:.8rem}
 #proceeds {width:100%;max-width:13rem}
 #profile-help {margin:.5rem 0}
-.estimate .estimate-question {display:inline-block;margin-top:.6rem;font-weight:650}
+.estimate .estimate-question {display:inline-block;margin-top:.6rem;font-weight:600}
+.price, .total, .estimate dd, .facts dd {font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body><header><div class="wrap">
