@@ -40,6 +40,13 @@ summary {font-weight:650;cursor:pointer}
 .brand-fields input {display:block;max-width:100%;width:100%;font:inherit;padding:.55rem;border:1px solid #98aa9d;border-radius:4px;margin-top:.2rem}
 .branding button {font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:4px;cursor:pointer;padding:.35rem .7rem}
 @media(max-width:700px){.hero,.team-grid,.brand-fields{grid-template-columns:1fr}.hero{margin-block:1.25rem}.hero figure{order:0}.hero figure img{max-height:205px}.lockup{padding-left:.6rem;font-size:.8rem}.topbrand{flex-wrap:wrap;gap:.55rem}.logomark{width:48px;height:36px}header .wrap{gap:.35rem}.hero h1{font-size:2.6rem}}
+.controls select {display:block;width:100%;max-width:28rem;min-height:44px;margin:.35rem 0;padding:.6rem .7rem;border:1px solid #84968c;border-radius:5px;background:white;color:var(--ink);font:inherit}
+.controls .choices {flex-wrap:wrap}
+.choices label:has(input:disabled) {color:var(--muted);background:#eee;cursor:default}
+#proceeds-wrap,#first-eligible-wrap {margin-top:.8rem}
+#proceeds {width:100%;max-width:13rem}
+#profile-help {margin:.5rem 0}
+.estimate .estimate-question {display:inline-block;margin-top:.6rem;font-weight:650}
 </style>
 </head>
 <body><header><div class="wrap">
@@ -71,34 +78,87 @@ summary {font-weight:650;cursor:pointer}
 </div><button type="reset">Reset preview</button></form></details>
 </section><section id="payments" class="calc" aria-labelledby="calc-heading">
 <div class="controls"><h2 id="calc-heading">What would this home cost?</h2>
+<label for="buyer-profile">Which situation fits you?</label>
+<select id="buyer-profile">
+<option value="first">Buying my first home</option>
+<option value="move">Selling and buying my next home</option>
+<option value="complex">Buying with self-employment or credit questions</option>
+</select>
+<p class="small" id="profile-help"></p>
+<a id="profile-guide" href="/calgary-buyer-brief?via=realtor#first-home">Watch the first-time buyer series</a>
+<div id="first-eligible-wrap" hidden><label><input id="first-eligible" type="checkbox"> An eligible first-time buyer is on this purchase</label></div>
 <fieldset><legend>Down payment</legend><div class="choices">
-<label><input type="radio" name="down" value="10" checked> 10%</label>
+<label><input type="radio" name="down" value="minimum" checked> Minimum</label>
+<label><input type="radio" name="down" value="10"> 10%</label>
 <label><input type="radio" name="down" value="15"> 15%</label>
 <label><input type="radio" name="down" value="20"> 20%</label>
 </div></fieldset>
+<p class="small">Minimum on this home: about $39,000 (5% of the first $500,000 and 10% of the balance).</p>
+<fieldset><legend>Amortization</legend><div class="choices">
+<label><input type="radio" name="years" value="25" checked> 25 years</label>
+<label><input type="radio" name="years" value="30"> 30 years</label>
+</div><p class="small" id="amort-note"></p></fieldset>
+<div id="proceeds-wrap" hidden><label for="proceeds">Net sale proceeds available by closing ($)</label>
+<input id="proceeds" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Optional">
+<p class="small">Enter the cash left after paying off your mortgage and selling costs.</p></div>
 <label for="rate">Example fixed rate (%)</label><input id="rate" type="number" value="4.50" step="0.01" min="0" max="25" required inputmode="decimal">
-<p class="small">25-year amortization with monthly payments and semiannual compounding. The rate is illustrative.</p><noscript>Enable JavaScript to compare these scenarios.</noscript></div>
+<p class="small">Illustrative fixed rate with monthly payments and semiannual compounding.</p><noscript>Enable JavaScript to compare these scenarios.</noscript></div>
 <div class="estimate" aria-live="polite" aria-atomic="true">
 <h2>Estimated monthly cost</h2><p class="total" id="total">—</p>
-<dl><div><dt>Mortgage payment</dt><dd id="payment">—</dd></div><div><dt>Property taxes / month</dt><dd>$350</dd></div><div><dt>Homeowners’ association / month</dt><dd>$22</dd></div><div><dt>Down payment</dt><dd id="cash-down">—</dd></div><div><dt>Mortgage insurance financed</dt><dd id="premium">—</dd></div><div><dt>Cash needed at purchase</dt><dd id="cash">—</dd></div></dl>
-<p class="small">Cash needed includes a $9,600 closing-cost allowance (1.5% of the sample price). Utilities, home insurance and upkeep are extra.</p></div></section>
+<dl><div><dt>Mortgage payment</dt><dd id="payment">—</dd></div><div><dt>Property taxes / month</dt><dd>$350</dd></div><div><dt>Homeowners’ association / month</dt><dd>$22</dd></div><div><dt>Down payment</dt><dd id="cash-down">—</dd></div><div><dt>Mortgage insurance financed</dt><dd id="premium">—</dd></div><div><dt>Cash needed at purchase</dt><dd id="cash">—</dd></div><div id="after-sale" hidden><dt>Cash still needed after sale proceeds</dt><dd id="gap">—</dd></div></dl>
+<p class="small">Cash needed includes a $9,600 closing-cost allowance (1.5% of the sample price). Utilities, home insurance and upkeep are extra.</p><a class="estimate-question" href="mailto:tberry@myperch.io?subject=Review%20my%20purchase%20scenario">Ask Trevor to review my numbers</a></div></section>
 <section class="next"><h2>Want this for your open house?</h2><p>Send me your listing link and showing date. I’ll prepare a page with your branding and the property’s numbers, plus a QR sheet buyers can scan at the door.</p><a class="button" href="mailto:tberry@myperch.io?subject=Open-house%20page%20for%20my%20listing">Send Trevor a listing</a></section>
 <p class="small">Example based on MLS® A2354751, courtesy of Beatrix Smolejova, Premiere Realty Direct. Property figures are from November 27, 2026. <a href="https://www.realtor.ca/real-estate/30550623/134-rocky-ridge-mews-nw-calgary-rocky-ridge">Check the original listing for availability and photos.</a></p></main><footer><div class="wrap">Trevor Berry · Mortgage Associate · Licensed in Alberta<a href="/realtors">Back to realtor resources</a></div></footer>
 <script>
 const price = 639999;
 const monthlyPropertyTax = 4199 / 12;
 const monthlyAssociationFee = 262.50 / 12;
-const premiumRates = {10: 0.031, 15: 0.028, 20: 0};
+const premiumRates = {minimum: 0.04, 10: 0.031, 15: 0.028, 20: 0};
 const dollars = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD', maximumFractionDigits: 0});
 const rateInput = document.getElementById('rate');
+const profile = document.getElementById('buyer-profile');
+const firstEligible = document.getElementById('first-eligible');
+const proceeds = document.getElementById('proceeds');
+const profileContent = {
+  first: ['Start with the minimum down payment or try a larger amount to see what changes. The 30-year insured example assumes you qualify as a first-time buyer.', 'first-home', 'Watch the first-time buyer series'],
+  move: ['Choose how much you plan to put down, then enter the net sale proceeds you expect to have by closing to see how much more cash you need.', 'selling-and-buying', 'Watch the selling and buying series'],
+  complex: ['Use these numbers to plan your budget. Trevor can review your income documents and credit history to confirm the down payment and rate a lender would accept.', 'income-and-credit', 'Watch the income and credit series']
+};
+function showProfile() {
+  const [help, anchor, linkText] = profileContent[profile.value];
+  document.getElementById('profile-help').textContent = help;
+  const guide = document.getElementById('profile-guide');
+  guide.href = '/calgary-buyer-brief?via=realtor#' + anchor;
+  guide.textContent = linkText;
+  document.getElementById('first-eligible-wrap').hidden = profile.value === 'first';
+  document.getElementById('proceeds-wrap').hidden = profile.value !== 'move';
+}
 function updateEstimate() {
-  const percent = Number(document.querySelector('input[name="down"]:checked').value);
-  const down = price * percent / 100;
+  const choice = document.querySelector('input[name="down"]:checked').value;
+  const minimum = 500000 * 0.05 + (price - 500000) * 0.10;
+  const down = choice === 'minimum' ? minimum : price * Number(choice) / 100;
+  const insured = premiumRates[choice] > 0;
+  const eligible = profile.value === 'first' || firstEligible.checked;
+  const thirty = document.querySelector('input[name="years"][value="30"]');
+  thirty.disabled = insured && !eligible;
+  if (thirty.disabled) document.querySelector('input[name="years"][value="25"]').checked = true;
+  const years = Number(document.querySelector('input[name="years"]:checked').value);
+  let note = 'With 20% down, a lender may offer 30 years. Confirm available terms with Trevor.';
+  if (insured) {
+    note = eligible
+      ? 'For an eligible first-time buyer, 30 years lowers the monthly payment at the same rate and adds 0.20 percentage points to the insurance premium rate.'
+      : 'This is a resale home. With less than 20% down, the insured example uses 25 years unless a buyer qualifies as a first-time buyer.';
+  }
+  document.getElementById('amort-note').textContent = note;
   const baseLoan = price - down;
-  const premium = baseLoan * premiumRates[percent];
+  const premiumRate = premiumRates[choice] + (insured && years === 30 ? 0.002 : 0);
+  const premium = Math.round(baseLoan * premiumRate * 100) / 100;
   const loan = baseLoan + premium;
-  const months = 25 * 12;
-  const values = {'cash-down': down, premium, cash: down + Math.round(price * 0.015), payment: null, total: null};
+  const months = years * 12;
+  const cash = down + Math.round(price * 0.015);
+  const hasProceeds = profile.value === 'move' && proceeds.validity.valid && proceeds.value !== '';
+  document.getElementById('after-sale').hidden = !hasProceeds;
+  const values = {'cash-down': down, premium, cash, gap: hasProceeds ? Math.max(0, cash - proceeds.valueAsNumber) : null, payment: null, total: null};
   if (rateInput.validity.valid) {
     const monthlyRate = Math.expm1(Math.log1p(rateInput.valueAsNumber / 200) / 6);
     values.payment = monthlyRate === 0 ? loan / months : loan * monthlyRate / -Math.expm1(-months * Math.log1p(monthlyRate));
@@ -108,6 +168,8 @@ function updateEstimate() {
     document.getElementById(id).textContent = value === null ? '—' : dollars.format(value);
   }
 }
+showProfile();
+profile.addEventListener('input', showProfile);
 document.querySelector('.controls').addEventListener('input', updateEstimate);
 updateEstimate();
 const form = document.getElementById('brand-form');
