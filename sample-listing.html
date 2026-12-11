@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Calgary listing · Open-house payment calculator | Trevor Berry</title>
+<meta name="description" content="Try a sample open-house financing page for a fictional Calgary home. Compare down payments, monthly payments and estimated cash needed.">
+<style>
+:root{--ink:#163e35;--muted:#50675c;--line:#cbd5cd;--paper:#faf9f5;--wash:#e8efe7;--accent:#a94228}
+*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}:focus-visible{outline:3px solid #b95631;outline-offset:4px}.wrap{max-width:970px;width:calc(100% - 2.5rem);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.5rem;padding-block:1rem}header span{font-size:.9rem;color:var(--muted)}.hero{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:2rem;margin-block:2.5rem}.hero img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:9px}.label{font-size:.75rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}h1,h2{font-family:Georgia,serif;line-height:1.09;letter-spacing:-.035em;font-weight:400;margin:0}h1{font-size:clamp(2.45rem,5vw,4rem)}h2{font-size:clamp(1.6rem,3vw,2rem)}p{margin:.65rem 0}.price{font-size:1.22rem;font-weight:650}.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}.controls,.estimate{padding:clamp(1.2rem,3vw,2rem)}.estimate{background:var(--wash)}fieldset{border:none;padding:0;margin:1.1rem 0}legend,label{font-weight:650}.choices{display:flex;gap:.5rem;margin:.45rem 0}.choices label{border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;cursor:pointer}.choices label:has(:checked){background:var(--ink);color:white}.choices input{accent-color:var(--ink)}input[type=number]{display:block;margin-top:.35rem;width:9rem;padding:.5rem;border:1px solid #84968c;border-radius:4px;font:inherit}.small{color:var(--muted);font-size:.88rem}.total{margin:.2rem 0;font-size:2.7rem;font-weight:650;line-height:1.2}dl{margin:.8rem 0 0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.42rem 0}dd{margin:0;font-weight:650}.next{margin-block:1.8rem 2.4rem}.next p{max-width:66ch}.button{display:inline-block;padding:.7rem 1rem;background:var(--ink);color:#fff;border-radius:5px;text-decoration:none;font-weight:650;margin:.45rem 0}.button:hover{color:white;background:#28594a}footer{border-top:1px solid var(--line);font-size:.88rem}noscript{display:block;color:var(--accent)}
+@media(max-width:640px){.hero,.calc{grid-template-columns:1fr}.hero{gap:.85rem;margin-block:1.4rem}.hero img{max-height:150px}.choices{flex-wrap:wrap}.choices label{padding:.45rem}.controls,.estimate{padding:1.1rem}}
+</style>
+</head>
+<body><header><div class="wrap"><a href="/realtors"><strong>Trevor Berry</strong> · Realtor partners</a><span>Your real estate team × Perch Mortgage Brokerage</span></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="label">Open-house example</p><h1>A Calgary family home</h1><p class="price">$600,000 sample purchase price</p><p>A fictional resale home for showing buyers how their down payment changes the numbers.</p></div><img src="/assets/calgary-buyer-brief-home.webp" width="1400" height="933" alt="Illustrative Calgary streetscape with modern homes"></section>
+<section class="calc" aria-labelledby="calc-heading">
+<div class="controls"><h2 id="calc-heading">Explore the payments</h2>
+<fieldset><legend>Down payment</legend><div class="choices">
+<label><input type="radio" name="down" value="10" checked> 10%</label>
+<label><input type="radio" name="down" value="15"> 15%</label>
+<label><input type="radio" name="down" value="20"> 20%</label>
+</div></fieldset>
+<label for="rate">Example fixed rate (%)</label><input id="rate" type="number" value="4.50" step="0.01" min="0" max="25" required inputmode="decimal">
+<p class="small">25-year amortization with monthly payments and semiannual compounding. The rate is illustrative.</p><noscript>Enable JavaScript to compare these scenarios.</noscript></div>
+<div class="estimate" aria-live="polite" aria-atomic="true">
+<h2>Estimated monthly cost</h2><p class="total" id="total">—</p>
+<dl><div><dt>Mortgage payment</dt><dd id="payment">—</dd></div><div><dt>Property tax allowance</dt><dd>$300</dd></div><div><dt>Down payment</dt><dd id="cash-down">—</dd></div><div><dt>Mortgage insurance financed</dt><dd id="premium">—</dd></div><div><dt>Cash needed at purchase</dt><dd id="cash">—</dd></div></dl>
+<p class="small">Cash needed includes a $9,000 closing-cost allowance. Utilities, home insurance and upkeep are extra.</p></div></section>
+<section class="next"><h2>Want this for your open house?</h2><p>Send me your listing link and showing date. I’ll prepare a page with your branding and the property’s numbers, plus a QR sheet buyers can scan at the door.</p><a class="button" href="mailto:tberry@myperch.io?subject=Open-house%20page%20for%20my%20listing">Send Trevor a listing</a></section>
+</main><footer><div class="wrap">Trevor Berry · Mortgage Associate · Licensed in Alberta<a href="/realtors">Back to realtor resources</a></div></footer>
+<script>
+const price = 600000;
+const premiumRates = {10: 0.031, 15: 0.028, 20: 0};
+const dollars = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD', maximumFractionDigits: 0});
+const rateInput = document.getElementById('rate');
+function updateEstimate() {
+  const percent = Number(document.querySelector('input[name="down"]:checked').value);
+  const down = price * percent / 100;
+  const baseLoan = price - down;
+  const premium = baseLoan * premiumRates[percent];
+  const loan = baseLoan + premium;
+  const months = 25 * 12;
+  const values = {'cash-down': down, premium, cash: down + 9000, payment: null, total: null};
+  if (rateInput.validity.valid) {
+    const monthlyRate = Math.expm1(Math.log1p(rateInput.valueAsNumber / 200) / 6);
+    values.payment = monthlyRate === 0 ? loan / months : loan * monthlyRate / -Math.expm1(-months * Math.log1p(monthlyRate));
+    values.total = values.payment + 300;
+  }
+  for (const [id, value] of Object.entries(values)) {
+    document.getElementById(id).textContent = value === null ? '—' : dollars.format(value);
+  }
+}
+document.querySelector('.controls').addEventListener('input', updateEstimate);
+updateEstimate();
+</script></body></html>
